@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foomka Codbixinta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            text-align: center;
+            color: #1a73e8;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        .candidates {
+            margin-bottom: 15px;
+        }
+        .candidates label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0f5ec7;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Election of soomalia 2026</h2>
+        <form id="voteForm">
+            <label for="name">Magaca codbixiyaha:</label>
+            <input type="text" id="name" name="name" placeholder="Magacaaga">
+
+            <label for="email">Email codbixiyaha:</label>
+            <input type="email" id="email" name="email" placeholder="Emailkaaga">
+
+            <label for="id">Kaar NIRA / ID Soomaaliya:</label>
+            <input type="text" id="nid" name="nid" placeholder="Tusaale: solid" required>
+
+            <div class="candidates">
+                <label><input type="radio" name="candidate" value="Xasan Sheekh Maxamuud"> Xasan Sheekh Maxamuud</label>
+                <label><input type="radio" name="candidate" value="Mohamed Abdullahi Farmaajo"> Mohamed Abdullahi Farmaajo</label>
+                <label><input type="radio" name="candidate" value="Sheikh Shariif Sheikh Ahmed"> Sheikh Shariif Sheikh Ahmed</label>
+                <label><input type="radio" name="candidate" value="Xasan Cali Kheyre"> Xasan Cali Kheyre</label>
+                <label><input type="radio" name="candidate" value="Saciid Deni"> Saciid Deni</label>
+                <label><input type="radio" name="candidate" value="Cabdiraxmaan Cabdishakuur"> Cabdiraxmaan Cabdishakuur</label>
+            </div>
+
+            <button type="submit">Gudbi Codka</button>
+        </form>
+
+        <div class="result" id="resultMessage"></div>
+    </div>
+
+    <script>
+        document.getElementById('voteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const nid = document.getElementById('nid').value;
+            const candidate = document.querySelector('input[name="candidate"]:checked');
+
+            const resultDiv = document.getElementById('resultMessage');
+
+            if (!candidate) {
+                resultDiv.style.color = 'red';
+                resultDiv.textContent = 'Fadlan dooro musharax aad rabto in aad u codeyso.';
+                return;
+            }
+
+            if (!nid.trim()) {
+                resultDiv.style.color = 'red';
+                resultDiv.textContent = 'Fadlan geli kaarkaaga aqoonsiga (ID).';
+                return;
+            }
+
+            resultDiv.style.color = 'green';
+            resultDiv.textContent = `Waad u codeysay ${candidate.value}. Waad ku mahadsantahay ka qaybgalka doorashada.`;
+        });
+    </script>
+</body>
+</html>
